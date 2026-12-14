@@ -1,0 +1,1385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Technician Interview Practice</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #f8fafc;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 35px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.card {
+    background: #172238;
+    border: 1px solid #293851;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: #202f49;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1;
+}
+
+.stat small {
+    display: block;
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+.stat strong {
+    font-size: 19px;
+    color: #38bdf8;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.progress {
+    height: 8px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    transition: width .3s;
+}
+
+.category {
+    display: inline-block;
+    background: #123c56;
+    color: #38bdf8;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: 21px;
+    line-height: 1.5;
+    margin-bottom: 23px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #202f49;
+    border: 2px solid #34445e;
+    color: white;
+    padding: 16px;
+    border-radius: 11px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+    width: 100%;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #38bdf8;
+    background: #263c5b;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.letter {
+    background: #34445e;
+    min-width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.option.correct {
+    border-color: #22c55e;
+    background: #123d30;
+}
+
+.option.correct .letter {
+    background: #16a34a;
+}
+
+.option.wrong {
+    border-color: #ef4444;
+    background: #451f2b;
+}
+
+.option.wrong .letter {
+    background: #dc2626;
+}
+
+.feedback {
+    display: none;
+    margin-top: 20px;
+    padding: 17px;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+.feedback.correct {
+    display: block;
+    background: #123d30;
+    border: 1px solid #22c55e;
+}
+
+.feedback.wrong {
+    display: block;
+    background: #451f2b;
+    border: 1px solid #ef4444;
+}
+
+.feedback strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #0ea5e9;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+    transition: .2s;
+}
+
+.action-btn:hover {
+    background: #0284c7;
+}
+
+.action-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.result-screen {
+    display: none;
+    text-align: center;
+}
+
+.result-screen h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border: 8px solid #38bdf8;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+.score-circle strong {
+    font-size: 40px;
+    color: #38bdf8;
+}
+
+.score-circle span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.result-message {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.review {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.review-item {
+    background: #202f49;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.review-item small {
+    color: #94a3b8;
+}
+
+.countdown {
+    font-size: 15px;
+    color: #38bdf8;
+    margin-top: 20px;
+}
+
+.timer-number {
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+@media(max-width:500px) {
+    .card { padding: 19px; }
+    .header h1 { font-size: 23px; }
+    .question { font-size: 18px; }
+    .stat { padding: 10px 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">💻</div>
+        <h1>IT Technician Practice Test</h1>
+        <p>Prepare yourself for your next IT Technician interview.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="stats">
+            <div class="stat">
+                <small>Session</small>
+                <strong id="session">1</strong>
+            </div>
+            <div class="stat">
+                <small>Question</small>
+                <strong id="questionNumber">1/5</strong>
+            </div>
+            <div class="stat">
+                <small>Total Correct</small>
+                <strong id="totalCorrect">0</strong>
+            </div>
+        </div>
+
+        <div id="quizScreen">
+
+            <div class="progress-info">
+                <span>Session progress</span>
+                <span id="progressText">0%</span>
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <span class="category" id="category">Hardware</span>
+
+            <h2 class="question" id="question">
+                Loading question...
+            </h2>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="action-btn" id="nextBtn"
+                onclick="nextQuestion()" disabled>
+                Select an answer first
+            </button>
+
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+
+            <h2>Session Completed! 🎉</h2>
+
+            <div class="score-circle">
+                <strong id="score">0/5</strong>
+                <span>Your Score</span>
+            </div>
+
+            <h3 id="resultTitle">Good effort!</h3>
+
+            <p class="result-message" id="resultMessage"></p>
+
+            <div class="review">
+                <h3 style="margin-bottom:15px;">Answer Review</h3>
+                <div id="reviewList"></div>
+            </div>
+
+            <div class="countdown">
+                <p>Next session starts automatically in:</p>
+                <div class="timer-number" id="countdown">10</div>
+            </div>
+
+            <button class="action-btn" onclick="startNewSession()">
+                Start New Session Now
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        IT Technician Interview Preparation • Practice Mode
+    </div>
+
+</div>
+
+<script>
+
+// ======================================
+// QUESTION DATABASE
+// ======================================
+
+const questions = [
+
+{
+category:"Hardware",
+q:"What is the main function of RAM?",
+options:[
+"To permanently store files",
+"To temporarily store data being used by the computer",
+"To connect the computer to the internet",
+"To supply electricity to the motherboard"
+],
+answer:1,
+explanation:"RAM temporarily stores data and instructions that the CPU needs while programs are running."
+},
+
+{
+category:"Hardware",
+q:"Which component is responsible for processing instructions?",
+options:["RAM","Hard Drive","CPU","Power Supply"],
+answer:2,
+explanation:"The CPU (Central Processing Unit) executes instructions and processes data."
+},
+
+{
+category:"Hardware",
+q:"What is the main purpose of a motherboard?",
+options:[
+"To connect and allow communication between computer components",
+"To store user documents",
+"To cool the processor",
+"To provide internet access"
+],
+answer:0,
+explanation:"The motherboard is the main circuit board connecting the CPU, RAM, storage and other components."
+},
+
+{
+category:"Hardware",
+q:"What is the difference between an SSD and an HDD?",
+options:[
+"An HDD is always faster",
+"An SSD uses flash memory and is generally faster",
+"An SSD requires spinning disks",
+"They are exactly the same"
+],
+answer:1,
+explanation:"SSDs use flash memory and have no moving parts, making them generally faster than traditional HDDs."
+},
+
+{
+category:"Hardware",
+q:"Which component supplies power to the computer?",
+options:["GPU","RAM","PSU","CPU"],
+answer:2,
+explanation:"The PSU (Power Supply Unit) converts electrical power and supplies it to the computer components."
+},
+
+{
+category:"Hardware",
+q:"What can cause a computer to overheat?",
+options:[
+"Too much available storage",
+"Dust blocking the cooling fans",
+"Using a wired keyboard",
+"Having a large monitor"
+],
+answer:1,
+explanation:"Dust can block airflow and prevent cooling fans from working efficiently."
+},
+
+{
+category:"Hardware",
+q:"What is the main function of a GPU?",
+options:[
+"Process graphics and visual information",
+"Manage passwords",
+"Connect to Wi-Fi",
+"Store files permanently"
+],
+answer:0,
+explanation:"A Graphics Processing Unit handles graphics and visual processing."
+},
+
+{
+category:"Hardware",
+q:"A desktop computer has no power. What should you check first?",
+options:[
+"Change the operating system",
+"Check the power cable and electrical outlet",
+"Delete temporary files",
+"Update the graphics driver"
+],
+answer:1,
+explanation:"Start by checking the power source, power cable, outlet and PSU connections."
+},
+
+{
+category:"Hardware",
+q:"Which type of memory loses its contents when power is switched off?",
+options:["ROM","SSD","RAM","HDD"],
+answer:2,
+explanation:"RAM is volatile memory, meaning its contents are lost when power is removed."
+},
+
+{
+category:"Hardware",
+q:"What is thermal paste used for?",
+options:[
+"To clean the motherboard",
+"To improve heat transfer between the CPU and heatsink",
+"To increase RAM capacity",
+"To repair damaged cables"
+],
+answer:1,
+explanation:"Thermal paste improves heat transfer from the CPU to its cooling system."
+},
+
+{
+category:"Networking",
+q:"What is an IP address?",
+options:[
+"A password for the internet",
+"A logical address used to identify a device on a network",
+"A computer's serial number",
+"A type of network cable"
+],
+answer:1,
+explanation:"An IP address identifies a device on an IP network and allows communication."
+},
+
+{
+category:"Networking",
+q:"What does DHCP stand for?",
+options:[
+"Dynamic Host Configuration Protocol",
+"Digital Hardware Connection Process",
+"Data Host Control Program",
+"Direct Hardware Communication Protocol"
+],
+answer:0,
+explanation:"DHCP automatically assigns IP addresses and other network settings."
+},
+
+{
+category:"Networking",
+q:"What is the purpose of DNS?",
+options:[
+"To protect a computer from viruses",
+"To translate domain names into IP addresses",
+"To increase RAM",
+"To assign MAC addresses"
+],
+answer:1,
+explanation:"DNS translates domain names such as google.com into IP addresses."
+},
+
+{
+category:"Networking",
+q:"What is the main difference between a router and a switch?",
+options:[
+"They perform exactly the same function",
+"A router connects networks while a switch connects devices within a LAN",
+"A switch provides electricity",
+"A router only connects printers"
+],
+answer:1,
+explanation:"Routers direct traffic between networks. Switches connect devices within a local network."
+},
+
+{
+category:"Networking",
+q:"What does LAN stand for?",
+options:[
+"Large Access Network",
+"Local Area Network",
+"Linked Automatic Network",
+"Local Application Node"
+],
+answer:1,
+explanation:"A LAN connects devices within a limited geographical area, such as an office."
+},
+
+{
+category:"Networking",
+q:"Which command tests connectivity to another network device?",
+options:["format","ping","mkdir","dir"],
+answer:1,
+explanation:"The ping command sends network requests to test connectivity to another device."
+},
+
+{
+category:"Networking",
+q:"Which Windows command displays IP configuration?",
+options:["ipconfig","tasklist","chkdsk","hostname"],
+answer:0,
+explanation:"ipconfig displays the computer's IP configuration."
+},
+
+{
+category:"Networking",
+q:"What does WAN stand for?",
+options:[
+"Wireless Access Node",
+"Wide Area Network",
+"Windows Application Network",
+"Web Access Number"
+],
+answer:1,
+explanation:"A WAN connects networks across large geographical areas."
+},
+
+{
+category:"Networking",
+q:"What is the purpose of a subnet mask?",
+options:[
+"To identify the network and host portions of an IP address",
+"To encrypt passwords",
+"To increase internet speed",
+"To assign usernames"
+],
+answer:0,
+explanation:"A subnet mask determines which part of an IP address represents the network and which part represents the host."
+},
+
+{
+category:"Networking",
+q:"What does a 169.254.x.x IPv4 address commonly indicate?",
+options:[
+"Successful internet connectivity",
+"A DHCP assignment problem",
+"A DNS server is working",
+"A public IP address"
+],
+answer:1,
+explanation:"A 169.254.x.x APIPA address is commonly assigned when a device cannot obtain an IPv4 address from DHCP."
+},
+
+{
+category:"Networking",
+q:"Which command can request a new DHCP IP address?",
+options:["ipconfig /renew","ipconfig /flushdns","ping /renew","format /ip"],
+answer:0,
+explanation:"ipconfig /renew requests a new IP configuration from the DHCP server."
+},
+
+{
+category:"Windows",
+q:"What is an operating system?",
+options:[
+"A computer's physical processor",
+"Software that manages hardware and computer resources",
+"A network cable",
+"A type of antivirus"
+],
+answer:1,
+explanation:"An operating system manages computer hardware, software resources and user interaction."
+},
+
+{
+category:"Windows",
+q:"What is Device Manager used for?",
+options:[
+"Managing email accounts",
+"Viewing and troubleshooting hardware devices and drivers",
+"Creating documents",
+"Browsing the internet"
+],
+answer:1,
+explanation:"Device Manager lets technicians manage hardware devices and troubleshoot driver issues."
+},
+
+{
+category:"Windows",
+q:"What is Safe Mode?",
+options:[
+"A mode that starts Windows with limited drivers and services",
+"A mode that deletes all files",
+"A way to increase internet speed",
+"A password recovery application"
+],
+answer:0,
+explanation:"Safe Mode starts Windows with a limited set of drivers and services for troubleshooting."
+},
+
+{
+category:"Windows",
+q:"Which tool helps identify applications using too much CPU or RAM?",
+options:[
+"Paint",
+"Task Manager",
+"Notepad",
+"File Explorer"
+],
+answer:1,
+explanation:"Task Manager displays resource usage and running processes."
+},
+
+{
+category:"Windows",
+q:"What is the purpose of Windows Update?",
+options:[
+"To delete old documents",
+"To install security updates, fixes and improvements",
+"To replace the motherboard",
+"To increase screen brightness"
+],
+answer:1,
+explanation:"Windows Update provides security patches, bug fixes and system improvements."
+},
+
+{
+category:"Windows",
+q:"What is the difference between 32-bit and 64-bit Windows?",
+options:[
+"64-bit Windows can support significantly more RAM",
+"32-bit is always faster",
+"There is no difference",
+"64-bit cannot run applications"
+],
+answer:0,
+explanation:"64-bit systems can address much more memory than traditional 32-bit systems."
+},
+
+{
+category:"Windows",
+q:"Which Windows utility can help check and repair protected system files?",
+options:["SFC /scannow","ipconfig","ping","notepad"],
+answer:0,
+explanation:"The System File Checker command sfc /scannow scans protected system files and attempts repairs."
+},
+
+{
+category:"Windows",
+q:"What is the purpose of a Windows user account?",
+options:[
+"To identify a user and control access to system resources",
+"To increase processor speed",
+"To connect a monitor",
+"To format USB drives automatically"
+],
+answer:0,
+explanation:"User accounts provide individual identities, permissions and access to computer resources."
+},
+
+{
+category:"Windows",
+q:"What is a driver?",
+options:[
+"A person who operates a computer",
+"Software that allows the operating system to communicate with hardware",
+"A computer virus",
+"A network password"
+],
+answer:1,
+explanation:"Device drivers allow the operating system to communicate with hardware devices."
+},
+
+{
+category:"Troubleshooting",
+q:"A user cannot connect to the internet. What should you check first?",
+options:[
+"Replace the motherboard",
+"Check Wi-Fi or network cable connectivity",
+"Reinstall Windows immediately",
+"Delete the user's documents"
+],
+answer:1,
+explanation:"Start with physical or wireless connectivity before investigating IP configuration, DNS and network equipment."
+},
+
+{
+category:"Troubleshooting",
+q:"A printer is connected but not printing. What should you check?",
+options:[
+"Print queue and printer connection",
+"Computer wallpaper",
+"Monitor resolution",
+"CPU temperature only"
+],
+answer:0,
+explanation:"Check connectivity, printer status, paper, toner, print queue and drivers."
+},
+
+{
+category:"Troubleshooting",
+q:"A computer keeps restarting unexpectedly. What could be the cause?",
+options:[
+"Overheating or hardware problems",
+"A clean desktop",
+"Too many folders",
+"Using a wireless mouse"
+],
+answer:0,
+explanation:"Unexpected restarts can result from overheating, faulty hardware, drivers or operating system problems."
+},
+
+{
+category:"Troubleshooting",
+q:"A monitor displays 'No Signal'. What should you investigate?",
+options:[
+"Display cable and input source",
+"Printer ink",
+"Keyboard language",
+"Internet browser history"
+],
+answer:0,
+explanation:"Check the monitor input selection, display cable, graphics output and computer status."
+},
+
+{
+category:"Troubleshooting",
+q:"A computer is running slowly. Which is a good first step?",
+options:[
+"Check CPU, memory and disk usage in Task Manager",
+"Replace the computer immediately",
+"Delete the Windows folder",
+"Disconnect the keyboard"
+],
+answer:0,
+explanation:"Task Manager helps identify processes consuming excessive system resources."
+},
+
+{
+category:"Troubleshooting",
+q:"A user cannot log in to a company computer. What should you investigate?",
+options:[
+"Account status, credentials and network/domain connectivity",
+"Monitor brightness",
+"Printer toner",
+"Mouse sensitivity"
+],
+answer:0,
+explanation:"Check credentials, account lockout or disablement, and domain or network connectivity."
+},
+
+{
+category:"Cybersecurity",
+q:"What is phishing?",
+options:[
+"A method of improving internet speed",
+"A fraudulent attempt to steal sensitive information",
+"A type of computer hardware",
+"A Windows update"
+],
+answer:1,
+explanation:"Phishing uses fake emails, messages or websites to trick people into revealing sensitive information."
+},
+
+{
+category:"Cybersecurity",
+q:"What is the purpose of a firewall?",
+options:[
+"To cool the processor",
+"To monitor and control network traffic",
+"To increase storage",
+"To create user accounts"
+],
+answer:1,
+explanation:"A firewall controls incoming and outgoing network traffic based on security rules."
+},
+
+{
+category:"Cybersecurity",
+q:"What should you do if you suspect a computer is infected with malware?",
+options:[
+"Ignore the warning",
+"Follow security procedures and isolate the device if necessary",
+"Send all company passwords to another user",
+"Disable all security software"
+],
+answer:1,
+explanation:"Follow company incident procedures, isolate the affected device when appropriate, and investigate using approved security tools."
+},
+
+{
+category:"Cybersecurity",
+q:"Which of the following is a strong password practice?",
+options:[
+"Use the same password everywhere",
+"Use a long, unique password for every account",
+"Use your name as a password",
+"Share your password with colleagues"
+],
+answer:1,
+explanation:"Use long, unique passwords and enable multi-factor authentication wherever possible."
+},
+
+{
+category:"Cybersecurity",
+q:"Why are software updates important?",
+options:[
+"They only change the appearance",
+"They fix vulnerabilities and improve security",
+"They remove all user accounts",
+"They disable network access"
+],
+answer:1,
+explanation:"Updates fix vulnerabilities, bugs and performance issues."
+},
+
+{
+category:"Practical IT",
+q:"What is Active Directory commonly used for?",
+options:[
+"Managing users, computers and access in a Windows domain",
+"Editing photographs",
+"Playing videos",
+"Repairing monitors"
+],
+answer:0,
+explanation:"Active Directory centrally manages identities, computers and access within a Windows domain environment."
+},
+
+{
+category:"Practical IT",
+q:"What is a backup?",
+options:[
+"A copy of data kept for recovery",
+"A type of keyboard",
+"A network cable",
+"A computer virus"
+],
+answer:0,
+explanation:"A backup is a separate copy of data that can be used to recover information after loss or damage."
+},
+
+{
+category:"Practical IT",
+q:"What should you do before replacing a computer hard drive?",
+options:[
+"Back up important data",
+"Delete all user accounts",
+"Disable the monitor",
+"Remove the keyboard"
+],
+answer:0,
+explanation:"Back up important data and verify the backup before replacing a storage drive."
+},
+
+{
+category:"Practical IT",
+q:"What is remote desktop support?",
+options:[
+"Supporting a user by accessing their computer remotely with permission",
+"Physically replacing a keyboard",
+"Cleaning a monitor",
+"Installing a computer fan"
+],
+answer:0,
+explanation:"Remote support allows an authorised technician to troubleshoot another computer over a network."
+},
+
+{
+category:"Practical IT",
+q:"What is the best approach when a technical problem cannot be solved immediately?",
+options:[
+"Ignore the user",
+"Investigate, document the issue and escalate it when necessary",
+"Delete the user's files",
+"Guess and change random settings"
+],
+answer:1,
+explanation:"A technician should investigate systematically, document findings and escalate unresolved issues appropriately."
+},
+
+{
+category:"Practical IT",
+q:"What is the purpose of an IT ticketing system?",
+options:[
+"To track and manage technical support requests",
+"To increase RAM",
+"To manage computer temperatures",
+"To install graphics cards"
+],
+answer:0,
+explanation:"Ticketing systems record, prioritise, assign and track IT support incidents and service requests."
+},
+
+{
+category:"Practical IT",
+q:"What is the correct approach before remotely accessing an employee's computer?",
+options:[
+"Access it without informing anyone",
+"Obtain the required permission and follow company security procedures",
+"Disable their antivirus",
+"Change their password without approval"
+],
+answer:1,
+explanation:"Always follow authorisation, privacy and company security procedures before remote access."
+},
+
+{
+category:"Networking",
+q:"What does nslookup help a technician investigate?",
+options:[
+"DNS name resolution",
+"RAM usage",
+"Printer queues",
+"CPU temperature"
+],
+answer:0,
+explanation:"nslookup queries DNS servers to investigate domain name resolution."
+},
+
+{
+category:"Networking",
+q:"What is the purpose of a MAC address?",
+options:[
+"To identify a network interface at the data-link layer",
+"To provide a website password",
+"To increase Wi-Fi speed",
+"To replace an IP address in every situation"
+],
+answer:0,
+explanation:"A MAC address is a hardware address associated with a network interface."
+},
+
+{
+category:"Networking",
+q:"What does tracert do in Windows?",
+options:[
+"Displays the route packets take to a destination",
+"Deletes network drivers",
+"Changes a user's password",
+"Scans a hard drive"
+],
+answer:0,
+explanation:"tracert shows the network hops along the route to a destination."
+},
+
+{
+category:"Troubleshooting",
+q:"A user says their keyboard is not working. What should you do first?",
+options:[
+"Check the connection, batteries if wireless, and test another port",
+"Reinstall Windows",
+"Replace the CPU",
+"Reset the router"
+],
+answer:0,
+explanation:"Start with basic physical connection and power checks before considering hardware replacement."
+},
+
+{
+category:"Windows",
+q:"What is the purpose of Disk Cleanup or Storage cleanup tools?",
+options:[
+"Free up unnecessary disk space",
+"Increase the CPU clock speed",
+"Change a network IP address",
+"Install RAM"
+],
+answer:0,
+explanation:"Storage cleanup tools help remove unnecessary temporary files and free up disk space."
+}
+
+];
+
+// ======================================
+// QUIZ VARIABLES
+// ======================================
+
+let session = 1;
+let currentQuestion = 0;
+let selectedQuestions = [];
+let score = 0;
+let totalCorrect = 0;
+let answers = [];
+let countdownInterval = null;
+
+// Shuffle array
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+// Pick five questions without repeating in a session
+function generateQuestions() {
+
+    selectedQuestions = shuffle(questions).slice(0, 5);
+
+    // Also shuffle answer choices while preserving correct answers
+    selectedQuestions = selectedQuestions.map(q => {
+        const choices = q.options.map((option, index) => ({
+            text: option,
+            correct: index === q.answer
+        }));
+
+        const shuffledChoices = shuffle(choices);
+
+        return {
+            ...q,
+            options: shuffledChoices.map(c => c.text),
+            answer: shuffledChoices.findIndex(c => c.correct)
+        };
+    });
+}
+
+// ======================================
+// START SESSION
+// ======================================
+
+function startSession() {
+
+    clearInterval(countdownInterval);
+
+    generateQuestions();
+
+    currentQuestion = 0;
+    score = 0;
+    answers = [];
+
+    document.getElementById("quizScreen").style.display = "block";
+    document.getElementById("resultScreen").style.display = "none";
+
+    document.getElementById("session").textContent = session;
+    document.getElementById("totalCorrect").textContent = totalCorrect;
+
+    showQuestion();
+}
+
+// ======================================
+// DISPLAY QUESTION
+// ======================================
+
+function showQuestion() {
+
+    const q = selectedQuestions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        (currentQuestion + 1) + "/5";
+
+    document.getElementById("category").textContent = q.category;
+
+    document.getElementById("question").textContent = q.q;
+
+    const progress = (currentQuestion / 5) * 100;
+
+    document.getElementById("progressFill").style.width = progress + "%";
+
+    document.getElementById("progressText").textContent =
+        Math.round(progress) + "%";
+
+    const optionsContainer = document.getElementById("options");
+
+    optionsContainer.innerHTML = "";
+
+    const letters = ["A", "B", "C", "D"];
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.innerHTML = `
+            <span class="letter">${letters[index]}</span>
+            <span>${option}</span>
+        `;
+
+        button.onclick = () => selectAnswer(index);
+
+        optionsContainer.appendChild(button);
+
+    });
+
+    document.getElementById("feedback").className = "feedback";
+    document.getElementById("feedback").innerHTML = "";
+
+    document.getElementById("nextBtn").disabled = true;
+
+    document.getElementById("nextBtn").textContent =
+        "Select an answer first";
+}
+
+// ======================================
+// SELECT ANSWER
+// ======================================
+
+function selectAnswer(index) {
+
+    const q = selectedQuestions[currentQuestion];
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(button => button.disabled = true);
+
+    const isCorrect = index === q.answer;
+
+    if (isCorrect) {
+        score++;
+        totalCorrect++;
+    }
+
+    answers.push({
+        question: q.q,
+        chosen: q.options[index],
+        correct: q.options[q.answer],
+        explanation: q.explanation,
+        isCorrect: isCorrect
+    });
+
+    document.getElementById("totalCorrect").textContent = totalCorrect;
+
+    buttons[q.answer].classList.add("correct");
+
+    if (!isCorrect) {
+        buttons[index].classList.add("wrong");
+    }
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.className = "feedback " +
+        (isCorrect ? "correct" : "wrong");
+
+    feedback.innerHTML = `
+        <strong>
+            ${isCorrect ? "✓ Correct Answer!" : "✗ Incorrect Answer"}
+        </strong>
+        ${isCorrect ? "Well done!" : "The correct answer is: " + q.options[q.answer]}
+        <br><br>
+        <strong>Explanation:</strong>
+        ${q.explanation}
+    `;
+
+    const nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.disabled = false;
+
+    nextBtn.textContent = currentQuestion === 4
+        ? "Finish Session & View Results"
+        : "Next Question →";
+
+    document.getElementById("progressFill").style.width =
+        ((currentQuestion + 1) / 5 * 100) + "%";
+
+    document.getElementById("progressText").textContent =
+        ((currentQuestion + 1) / 5 * 100) + "%";
+}
+
+// ======================================
+// NEXT QUESTION
+// ======================================
+
+function nextQuestion() {
+
+    if (currentQuestion < 4) {
+
+        currentQuestion++;
+        showQuestion();
+
+    } else {
+
+        showResults();
+
+    }
+}
+
+// ======================================
+// DISPLAY RESULTS
+// ======================================
+
+function showResults() {
+
+    document.getElementById("quizScreen").style.display = "none";
+
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("score").textContent = score + "/5";
+
+    let title = "";
+    let message = "";
+
+    if (score === 5) {
+        title = "Excellent! 🏆";
+        message = "Perfect score! You have demonstrated excellent knowledge in this session.";
+    } else if (score >= 4) {
+        title = "Very Good! 👏";
+        message = "You are doing very well. Keep practising to improve your technical knowledge.";
+    } else if (score >= 3) {
+        title = "Good Effort! 👍";
+        message = "You have a good foundation. Review the incorrect answers and keep practising.";
+    } else {
+        title = "Keep Learning! 💪";
+        message = "Don't give up. Use the explanations to improve your knowledge for your interview.";
+    }
+
+    document.getElementById("resultTitle").textContent = title;
+
+    document.getElementById("resultMessage").textContent = message;
+
+    const reviewList = document.getElementById("reviewList");
+
+    reviewList.innerHTML = "";
+
+    answers.forEach((a, index) => {
+
+        const div = document.createElement("div");
+
+        div.className = "review-item";
+
+        div.innerHTML = `
+            <strong>${index + 1}. ${a.question}</strong>
+            <br><br>
+            <small>Your answer:</small>
+            <br>${a.chosen}
+            <br><br>
+            <small>Correct answer:</small>
+            <br>${a.correct}
+            <br><br>
+            <small>Explanation:</small>
+            <br>${a.explanation}
+            <br><br>
+            <strong style="color:${a.isCorrect ? '#22c55e' : '#f87171'}">
+                ${a.isCorrect ? "✓ Correct" : "✗ Incorrect"}
+            </strong>
+        `;
+
+        reviewList.appendChild(div);
+
+    });
+
+    startCountdown();
+}
+
+// ======================================
+// AUTOMATIC 10 SECOND COUNTDOWN
+// ======================================
+
+function startCountdown() {
+
+    let seconds = 10;
+
+    document.getElementById("countdown").textContent = seconds;
+
+    countdownInterval = setInterval(() => {
+
+        seconds--;
+
+        document.getElementById("countdown").textContent = seconds;
+
+        if (seconds <= 0) {
+
+            clearInterval(countdownInterval);
+
+            startNewSession();
+
+        }
+
+    }, 1000);
+
+}
+
+// ======================================
+// NEW SESSION
+// ======================================
+
+function startNewSession() {
+
+    clearInterval(countdownInterval);
+
+    session++;
+
+    startSession();
+
+}
+
+// ======================================
+// INITIALIZE QUIZ
+// ======================================
+
+startSession();
+
+</script>
+
+</body>
+</html>
